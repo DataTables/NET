@@ -61,7 +61,7 @@ namespace DataTables
                 var rawVal = pair.Value ?? "";
                 bool isArrayKey = pair.Key.Contains("[]");
                 var values = (isArrayKey && rawVal.Contains(","))
-                    ? rawVal.Split(',')
+                    ? rawVal.Split(new[] { ',' })
                     : new[] { rawVal };
 
                 foreach (var val in values)
@@ -74,7 +74,7 @@ namespace DataTables
                         continue;
                     }
 
-                    var keys = pair.Key.Split('[').Select(k => k.TrimEnd(']')).ToList();
+                    var keys = pair.Key.Split(new[] { '[' }).Select(k => k.TrimEnd(']')).ToList();
                     var currentDic = dataOut;
 
                     for (int i = 0; i < keys.Count; i++)

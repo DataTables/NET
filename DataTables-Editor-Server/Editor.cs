@@ -2587,6 +2587,9 @@ namespace DataTables
                         continue;
                     }
 
+                    // This will throw if the field isn't found in the host instance.
+                    var field = Field(crit.origData);
+
                     // Switch on the condition that has been passed in
                     switch (crit.condition)
                     {
@@ -2595,135 +2598,135 @@ namespace DataTables
                             if (data.logic == "AND" || first)
                             {
                                 // Call the where function for this condition
-                                query.Where(crit.origData, val1, "=");
+                                query.Where(field.DbField(), val1, "=");
                                 // Set first to false so that in future only the logic is checked
                                 first = false;
                             }
                             else
                             {
                                 // Call the or_where function - has to be or logic in this block
-                                query.OrWhere(crit.origData, val1, "=");
+                                query.OrWhere(field.DbField(), val1, "=");
                             }
                             break;
                         case "!=":
                             if (data.logic == "AND" || first)
                             {
-                                query.Where(crit.origData, val1, "!=");
+                                query.Where(field.DbField(), val1, "!=");
                                 first = false;
                             }
                             else
                             {
-                                query.OrWhere(crit.origData, val1, "!=");
+                                query.OrWhere(field.DbField(), val1, "!=");
                             }
                             break;
                         case "contains":
                             if (data.logic == "AND" || first)
                             {
-                                query.Where(crit.origData, "%" + val1 + "%", "LIKE");
+                                query.Where(field.DbField(), "%" + val1 + "%", "LIKE");
                                 first = false;
                             }
                             else
                             {
-                                query.OrWhere(crit.origData, "%" + val1 + "%", "LIKE");
+                                query.OrWhere(field.DbField(), "%" + val1 + "%", "LIKE");
                             }
                             break;
                         case "!contains":
                             if (data.logic == "AND" || first)
                             {
-                                query.Where(crit.origData, "%" + val1 + "%", "NOT LIKE");
+                                query.Where(field.DbField(), "%" + val1 + "%", "NOT LIKE");
                                 first = false;
                             }
                             else
                             {
-                                query.OrWhere(crit.origData, "%" + val1 + "%", "NOT LIKE");
+                                query.OrWhere(field.DbField(), "%" + val1 + "%", "NOT LIKE");
                             }
                             break;
                         case "starts":
                             if (data.logic == "AND" || first)
                             {
-                                query.Where(crit.origData, val1 + "%", "LIKE");
+                                query.Where(field.DbField(), val1 + "%", "LIKE");
                                 first = false;
                             }
                             else
                             {
-                                query.OrWhere(crit.origData, val1 + "%", "LIKE");
+                                query.OrWhere(field.DbField(), val1 + "%", "LIKE");
                             }
                             break;
                         case "!starts":
                             if (data.logic == "AND" || first)
                             {
-                                query.Where(crit.origData, val1 + "%", "NOT LIKE");
+                                query.Where(field.DbField(), val1 + "%", "NOT LIKE");
                                 first = false;
                             }
                             else
                             {
-                                query.OrWhere(crit.origData, val1 + "%", "NOT LIKE");
+                                query.OrWhere(field.DbField(), val1 + "%", "NOT LIKE");
                             }
                             break;
                         case "ends":
                             if (data.logic == "AND" || first)
                             {
-                                query.Where(crit.origData, "%" + val1, "LIKE");
+                                query.Where(field.DbField(), "%" + val1, "LIKE");
                                 first = false;
                             }
                             else
                             {
-                                query.OrWhere(crit.origData, "%" + val1, "LIKE");
+                                query.OrWhere(field.DbField(), "%" + val1, "LIKE");
                             }
                             break;
                         case "!ends":
                             if (data.logic == "AND" || first)
                             {
-                                query.Where(crit.origData, "%" + val1, "NOT LIKE");
+                                query.Where(field.DbField(), "%" + val1, "NOT LIKE");
                                 first = false;
                             }
                             else
                             {
-                                query.OrWhere(crit.origData, "%" + val1, "NOT LIKE");
+                                query.OrWhere(field.DbField(), "%" + val1, "NOT LIKE");
                             }
                             break;
                         case "<":
                             if (data.logic == "AND" || first)
                             {
-                                query.Where(crit.origData, val1, "<");
+                                query.Where(field.DbField(), val1, "<");
                                 first = false;
                             }
                             else
                             {
-                                query.OrWhere(crit.origData, val1, "<");
+                                query.OrWhere(field.DbField(), val1, "<");
                             }
                             break;
                         case "<=":
                             if (data.logic == "AND" || first)
                             {
-                                query.Where(crit.origData, val1, "<=");
+                                query.Where(field.DbField(), val1, "<=");
                                 first = false;
                             }
                             else
                             {
-                                query.OrWhere(crit.origData, val1, "<=");
+                                query.OrWhere(field.DbField(), val1, "<=");
                             }
                             break;
                         case ">=":
                             if (data.logic == "AND" || first)
                             {
-                                query.Where(crit.origData, val1, ">=");
+                                query.Where(field.DbField(), val1, ">=");
                                 first = false;
                             }
                             else
                             {
-                                query.OrWhere(crit.origData, val1, ">=");
+                                query.OrWhere(field.DbField(), val1, ">=");
                             }
                             break;
                         case ">":
                             if (data.logic == "AND" || first)
                             {
-                                query.Where(crit.origData, val1, ">");
+                                query.Where(field.DbField(), val1, ">");
                                 first = false;
                             }
                             else
                             {
-                                query.OrWhere(crit.origData, val1, ">");
+                                query.OrWhere(field.DbField(), val1, ">");
                             }
                             break;
                         case "between":
@@ -2731,8 +2734,8 @@ namespace DataTables
                             {
                                 void func(Query q)
                                 {
-                                    q.Where(crit.origData, val1, ">=")
-                                        .Where(crit.origData, val2, "<=");
+                                    q.Where(field.DbField(), val1, ">=")
+                                        .Where(field.DbField(), val2, "<=");
                                 }
                                 query.WhereGroup(func);
                                 first = false;
@@ -2741,8 +2744,8 @@ namespace DataTables
                             {
                                 void func(Query q)
                                 {
-                                    q.Where(crit.origData, val1, ">=")
-                                        .Where(crit.origData, val2, "<=");
+                                    q.Where(field.DbField(), val1, ">=")
+                                        .Where(field.DbField(), val2, "<=");
                                 }
                                 query.WhereGroup(func, "OR");
                             }
@@ -2752,8 +2755,8 @@ namespace DataTables
                             {
                                 void func(Query q)
                                 {
-                                    q.Where(crit.origData, val1, "<")
-                                        .OrWhere(crit.origData, val2, ">");
+                                    q.Where(field.DbField(), val1, "<")
+                                        .OrWhere(field.DbField(), val2, ">");
                                 }
                                 query.WhereGroup(func);
                                 first = false;
@@ -2762,8 +2765,8 @@ namespace DataTables
                             {
                                 void func(Query q)
                                 {
-                                    q.Where(crit.origData, val1, "<")
-                                        .OrWhere(crit.origData, val2, ">");
+                                    q.Where(field.DbField(), val1, "<")
+                                        .OrWhere(field.DbField(), val2, ">");
                                 }
                                 query.WhereGroup(func, "OR");
                             }
@@ -2773,14 +2776,14 @@ namespace DataTables
                             {
                                 void func(Query q)
                                 {
-                                    q.Where(crit.origData, null, "=");
+                                    q.Where(field.DbField(), null, "=");
                                     if (
                                         !crit.type.Contains("date")
                                         && !crit.type.Contains("moment")
                                         && !crit.type.Contains("luxon")
                                     )
                                     {
-                                        q.OrWhere(crit.origData, "", "=");
+                                        q.OrWhere(field.DbField(), "", "=");
                                     }
                                 }
                                 query.WhereGroup(func);
@@ -2790,14 +2793,14 @@ namespace DataTables
                             {
                                 void func(Query q)
                                 {
-                                    q.Where(crit.origData, null, "=");
+                                    q.Where(field.DbField(), null, "=");
                                     if (
                                         !crit.type.Contains("date")
                                         && !crit.type.Contains("moment")
                                         && !crit.type.Contains("luxon")
                                     )
                                     {
-                                        q.OrWhere(crit.origData, "", "=");
+                                        q.OrWhere(field.DbField(), "", "=");
                                     }
                                 }
                                 query.WhereGroup(func, "OR");
@@ -2808,14 +2811,14 @@ namespace DataTables
                             {
                                 void func(Query q)
                                 {
-                                    q.Where(crit.origData, null, "!=");
+                                    q.Where(field.DbField(), null, "!=");
                                     if (
                                         !crit.type.Contains("date")
                                         && !crit.type.Contains("moment")
                                         && !crit.type.Contains("luxon")
                                     )
                                     {
-                                        q.Where(crit.origData, "", "!=");
+                                        q.Where(field.DbField(), "", "!=");
                                     }
                                 }
                                 query.Where(func);
@@ -2825,14 +2828,14 @@ namespace DataTables
                             {
                                 void func(Query q)
                                 {
-                                    q.Where(crit.origData, null, "!=");
+                                    q.Where(field.DbField(), null, "!=");
                                     if (
                                         !crit.type.Contains("date")
                                         && !crit.type.Contains("moment")
                                         && !crit.type.Contains("luxon")
                                     )
                                     {
-                                        q.Where(crit.origData, "", "!=");
+                                        q.Where(field.DbField(), "", "!=");
                                     }
                                 }
                                 query.WhereGroup(func, "OR");
